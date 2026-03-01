@@ -167,12 +167,19 @@ MenuBase {
 			wyrmgus.preferences.fullscreen = checked
 			
 			if (wyrmgus.preferences.fullscreen) {
-				window.showNormal()
-				window.width = Screen.width
-				window.height = Screen.height + 1 //it needs to be +1 otherwise it becomes (non-borderless) fullscreen automatically
-				window.x = 0
-				window.y = 0
+				if (window.is_macos) {
+					window.showFullScreen()
+				} else {
+					window.showNormal()
+					window.width = Screen.width
+					window.height = Screen.height + 1
+					window.x = 0
+					window.y = 0
+				}
 			} else {
+				if (window.is_macos) {
+					window.showNormal()
+				}
 				window.showMaximized()
 				window_size_dropdown.set_selected_entry("Maximized")
 			}

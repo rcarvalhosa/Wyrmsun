@@ -7,13 +7,14 @@ Window {
 	id: window
 	visible: false
 	title: qsTr("Wyrmsun")
-	width: wyrmgus.preferences.fullscreen ? Screen.width : wyrmgus.preferences.window_width
-	height: wyrmgus.preferences.fullscreen ? Screen.height + 1 : wyrmgus.preferences.window_height //it needs to be +1 otherwise it becomes (non-borderless) fullscreen automatically
-	flags: wyrmgus.preferences.fullscreen ? (Qt.FramelessWindowHint | Qt.Window) : (Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint)
-	minimumWidth: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_width
-	minimumHeight: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_height
-	maximumWidth: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_width
-	maximumHeight: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_height
+	readonly property bool is_macos: Qt.platform.os === "osx"
+	width: wyrmgus.preferences.fullscreen && !is_macos ? Screen.width : wyrmgus.preferences.window_width
+	height: wyrmgus.preferences.fullscreen && !is_macos ? Screen.height + 1 : wyrmgus.preferences.window_height
+	flags: wyrmgus.preferences.fullscreen && !is_macos ? (Qt.FramelessWindowHint | Qt.Window) : (Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint)
+	minimumWidth: ((wyrmgus.preferences.fullscreen && !is_macos) || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_width
+	minimumHeight: ((wyrmgus.preferences.fullscreen && !is_macos) || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_height
+	maximumWidth: ((wyrmgus.preferences.fullscreen && !is_macos) || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_width
+	maximumHeight: ((wyrmgus.preferences.fullscreen && !is_macos) || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_height
 	color: "black"
 	
 	FontLoader {
@@ -45,19 +46,19 @@ Window {
 				
 				var viewport = component.createObject(window)
 				
-				wyrmgus.call_lua_command("SetVideoSize(" + viewport.width + ", " + viewport.height + ");")
+				wyrmgus.call_lua_command("Video:ResizeScreen(" + viewport.width + ", " + viewport.height + ")")
 				
-				if (!wyrmgus.preferences.fullscreen && wyrmgus.preferences.window_maximized) {
+				if (wyrmgus.preferences.fullscreen && is_macos) {
+					window.showFullScreen()
+				} else if (!wyrmgus.preferences.fullscreen && wyrmgus.preferences.window_maximized) {
 					window.showMaximized()
 				}
-				
-				//wyrmgus.get_link_target("unit_type:unit_suebi_swordsman").pack_image_layers("packed_image.png");
 				
 				window.visible = true
 			}
 		}
 	}
-	
+
 	onClosing: {
 		window.visible = false
 		wyrmgus.exit()

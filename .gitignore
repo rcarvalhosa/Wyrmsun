@@ -1,6 +1,13 @@
 #################
 ## Wyrmsun Preferences and other User Data
 #################
+
+## IDE and editor config
+.cursor/
+.vscode/
+
+## OS files
+.DS_Store
 ## Ignore temporary files and user data
 .import/
 conversion_maps/

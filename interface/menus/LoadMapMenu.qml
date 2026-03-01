@@ -77,11 +77,11 @@ MenuBase {
 		id: select_map_dialog
 		title: qsTr("Select Map")
 		defaultSuffix: ".wmp"
-		currentFolder: "file:" + wyrmgus.user_maps_path
+		currentFolder: "file:///" + wyrmgus.user_maps_path
 		nameFilters: ["Wyrmsun Map Presentation Files (*.wmp *.wmp.gz *.smp.gz *.smp)"]
 		
 		onAccepted: {
-			wyrmgus.load_map_info(select_map_dialog.fileUrl)
+			wyrmgus.load_map_info(select_map_dialog.selectedFile)
 			load_map_menu.selected_map = wyrmgus.get_map_infos()[0]
 		}
 	}

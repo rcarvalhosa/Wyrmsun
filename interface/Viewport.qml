@@ -8,8 +8,8 @@ Item {
 	id: viewport
 	anchors.left: window.left
 	anchors.top: window.top
-	width: wyrmgus.preferences.fullscreen ? Screen.width : window.width
-	height: wyrmgus.preferences.fullscreen ? Screen.height : window.height
+	width: (wyrmgus.preferences.fullscreen && !window.is_macos) ? Screen.width : window.width
+	height: (wyrmgus.preferences.fullscreen && !window.is_macos) ? Screen.height : window.height
 	
 	property var map_view_underlay: null
 	property var map_view: null
@@ -19,7 +19,7 @@ Item {
 			return
 		}
 		
-		wyrmgus.call_lua_command("SetVideoSize(" + viewport.width + ", " + viewport.height + ");")
+		wyrmgus.call_lua_command("Video:ResizeScreen(" + viewport.width + ", " + viewport.height + ")")
 	}
 	
 	onHeightChanged: {
@@ -27,7 +27,7 @@ Item {
 			return
 		}
 		
-		wyrmgus.call_lua_command("SetVideoSize(" + viewport.width + ", " + viewport.height + ");")
+		wyrmgus.call_lua_command("Video:ResizeScreen(" + viewport.width + ", " + viewport.height + ")")
 	}
 
 	MouseArea {
